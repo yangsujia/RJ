@@ -14,16 +14,13 @@
   *{box-sizing:border-box}
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
   .app{max-width:980px;margin:0 auto;padding:22px 16px 48px}
-  /* 顶部导航 */
   .topbar{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
   .topbar h1{font-size:24px;margin:0;letter-spacing:-.02em;flex:1}
   .nav{display:flex;gap:8px;flex-wrap:wrap}
   .nav button{border:1px solid var(--line);background:#fff;color:var(--text);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;transition:.15s}
   .nav button.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-  /* 视图切换 */
   .view{display:none}
   .view.active{display:block}
-  header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
   .sub{color:var(--muted);font-size:14px}
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
@@ -39,18 +36,23 @@
   .btn-ghost{background:#f1f5f9;color:#334155}
   .btn-danger{background:var(--bad-soft);color:var(--bad)}
   .btn-ok{background:var(--ok-soft);color:var(--ok)}
+  .btn-big{font-size:18px;padding:16px 30px;border-radius:14px}
   .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#f8fafc;color:#475569;border-radius:999px;padding:6px 11px;font-size:13px;cursor:pointer;user-select:none}
   .chip.active{background:var(--primary-soft);border-color:#bfd4ff;color:var(--primary)}
   .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .question-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
   .tag{font-size:12px;font-weight:800;color:var(--primary);background:var(--primary-soft);padding:5px 9px;border-radius:999px}
   .tag.type{color:#7c3aed;background:#f3e8ff}
+  .mode-badge{font-size:13px;font-weight:800;color:#fff;padding:6px 14px;border-radius:999px}
+  .mode-badge.exam{background:var(--bad)}
+  .mode-badge.practice{background:var(--ok)}
   .qtext{font-size:18px;font-weight:750;margin:8px 0 16px;white-space:pre-wrap}
   .options{display:grid;gap:10px}
   .option{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:13px;padding:13px 14px;cursor:pointer;background:#fff;transition:.15s}
   .option:hover{border-color:#93b4ff;background:#f8fbff}
   .option .key{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#eef2f7;font-weight:800;font-size:13px}
   .option.selected{border-color:var(--primary);background:var(--primary-soft)}
+  .option.selected .key{background:var(--primary);color:#fff}
   .option.correct{border-color:#86efac;background:var(--ok-soft)}
   .option.correct .key{background:var(--ok);color:#fff}
   .option.wrong{border-color:#fca5a5;background:var(--bad-soft)}
@@ -66,7 +68,6 @@
   .progress{height:9px;background:#e8eef7;border-radius:999px;overflow:hidden;margin:14px 0 4px}
   .progress i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#60a5fa);border-radius:999px;transition:width .25s}
   .muted{color:var(--muted);font-size:13px}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .list{max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:14px}
   .qrow{padding:11px 13px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;gap:10px;align-items:flex-start}
   .qrow:hover{background:#f8fafc}
@@ -75,17 +76,22 @@
   .dot.ok{background:var(--ok)} .dot.bad{background:var(--bad)} .dot.none{background:#cbd5e1}
   .modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;place-items:center;padding:18px;z-index:10}
   .modal.show{display:grid}
-  .modal-card{background:#fff;border-radius:18px;max-width:560px;width:100%;padding:20px;box-shadow:var(--shadow)}
+  .modal-card{background:#fff;border-radius:18px;max-width:560px;width:100%;padding:24px;box-shadow:var(--shadow);text-align:center}
   .modal-card h3{margin-top:0}
+  .score-big{font-size:64px;font-weight:800;color:var(--primary);line-height:1;margin:10px 0}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:20}
   .toast.show{opacity:1}
-  .hero{text-align:center;padding:30px 20px}
-  .hero .big{font-size:20px;font-weight:800;margin-bottom:6px}
-  .hero .count{font-size:42px;font-weight:800;color:var(--primary);margin:10px 0}
-  .bigbtn{font-size:18px;padding:15px 34px;border-radius:14px}
+  .mode-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+  .mode-card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);cursor:pointer;transition:.15s}
+  .mode-card:hover{border-color:var(--primary);transform:translateY(-2px)}
+  .mode-card .t{font-size:20px;font-weight:800;margin-bottom:6px}
+  .mode-card .d{color:var(--muted);font-size:14px;margin-bottom:14px;line-height:1.6}
+  .result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+  .result-item{background:#f8fafc;border-radius:12px;padding:14px}
+  .result-item b{font-size:26px;display:block}
+  .result-item span{color:var(--muted);font-size:12px}
   @media(max-width:720px){
     .app{padding:14px 12px 96px}
-    header{align-items:stretch}
     .stats{grid-template-columns:repeat(2,1fr);gap:8px}
     .stat{padding:11px}
     .stat b{font-size:20px}
@@ -102,6 +108,8 @@
     .topbar{flex-direction:column;align-items:stretch}
     .topbar h1{text-align:center}
     .nav{justify-content:center}
+    .mode-cards{grid-template-columns:1fr}
+    .score-big{font-size:48px}
   }
 </style>
 </head>
@@ -112,7 +120,6 @@
     <div class="nav">
       <button data-view="home" class="active">主页</button>
       <button data-view="quiz">答题</button>
-      <button data-view="exam">综合卷</button>
       <button data-view="list">题目列表</button>
     </div>
   </div>
@@ -126,22 +133,34 @@
       <div class="stat"><b id="statWrong">0</b><span>错题数</span></div>
     </section>
 
-    <section class="panel hero">
-      <div class="big">随机模拟考试</div>
-      <div class="muted">从全部 314 道题中随机抽取 100 题组成试卷，覆盖六大章节</div>
-      <div class="count">100 题</div>
-      <button class="btn-primary bigbtn" id="startBtn">开始 / 重新组卷</button>
+    <section class="panel">
+      <div class="row" style="justify-content:space-between;margin-bottom:4px">
+        <b style="font-size:17px">选择答题模式</b>
+      </div>
+      <div class="muted" style="margin-bottom:14px">两种模式可随时切换，各自独立出题</div>
+
+      <div class="mode-cards">
+        <div class="mode-card" id="examModeCard">
+          <div class="t">📝 考试模式</div>
+          <div class="d">随机抽 100 题，全部做完后一次性交卷，按 100 分制给出分数与详细解析</div>
+          <button class="btn-primary btn-big" id="startExam100Btn">开始考试</button>
+        </div>
+        <div class="mode-card" id="practiceModeCard">
+          <div class="t">✏️ 练习模式</div>
+          <div class="d">做一题立刻出答案和解析，边做边学，可自定义章节与题型</div>
+          <button class="btn-primary btn-big" id="startPracticeBtn">开始练习</button>
+        </div>
+      </div>
     </section>
 
-    <section class="panel">
+    <section class="panel" id="practiceFilterPanel">
       <div class="row" style="justify-content:space-between;margin-bottom:8px">
-        <b>刷题模式</b>
+        <b>练习模式筛选</b>
       </div>
-      <div class="muted" style="margin-bottom:12px">按章节或题型筛选后自由练习（非考试模式，可随时查看解析）</div>
       <div class="row">
         <label class="muted">章节</label>
         <select id="chapterSelect"></select>
-        <label class="muted">模式</label>
+        <label class="muted">范围</label>
         <select id="modeSelect">
           <option value="all">全部题目</option>
           <option value="wrong">只练错题</option>
@@ -155,9 +174,6 @@
         </select>
       </div>
       <div class="chips" id="typeChips"></div>
-      <div class="row" style="margin-top:14px">
-        <button class="btn-primary" id="practiceBtn">开始练习</button>
-      </div>
     </section>
   </div>
 
@@ -165,11 +181,19 @@
   <div class="view" id="view-quiz">
     <section class="panel">
       <div class="row" style="justify-content:space-between">
-        <div class="muted" id="quizTitle">练习模式</div>
+        <div class="row" style="gap:8px">
+          <span class="mode-badge exam" id="modeBadge">考试模式</span>
+          <span class="muted" id="quizTitle"></span>
+        </div>
         <button class="btn-ghost" id="backHomeBtn">返回主页</button>
       </div>
       <div class="progress"><i id="progressBar" style="width:0%"></i></div>
       <div class="muted" id="progressText">尚未开始</div>
+      <!-- 考试模式：答题卡 -->
+      <div id="answerSheetWrap" style="display:none;margin-top:10px">
+        <div class="muted" style="margin-bottom:6px">答题卡（点击跳转）</div>
+        <div class="chips" id="answerSheet"></div>
+      </div>
     </section>
 
     <section class="panel">
@@ -189,40 +213,7 @@
         <b id="explainTitle"></b>
         <div id="explainText"></div>
       </div>
-      <div class="actions">
-        <button class="btn-ghost" id="prevBtn">上一题</button>
-        <div class="row">
-          <button class="btn-ghost" id="checkBtn">提交答案</button>
-          <button class="btn-primary" id="nextBtn">下一题</button>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- ============ 综合卷页 ============ -->
-  <div class="view" id="view-exam">
-    <section class="panel">
-      <div class="row" style="justify-content:space-between">
-        <div>
-          <b>综合模拟卷</b>
-          <div class="muted">每套 50 题，覆盖六章；可限时作答，交卷后自动评分并查看解析。</div>
-        </div>
-      </div>
-      <div class="row" style="margin-top:12px">
-        <label class="muted">选择试卷</label>
-        <select id="examSelect"></select>
-      </div>
-      <div class="row" style="margin-top:12px">
-        <label class="muted">限时</label>
-        <select id="examTime">
-          <option value="0">不限时</option>
-          <option value="30">30 分钟</option>
-          <option value="45" selected>45 分钟</option>
-          <option value="60">60 分钟</option>
-        </select>
-        <button class="btn-primary" id="startExamBtn">开始综合卷</button>
-      </div>
-      <div class="muted" id="examStatus" style="margin-top:10px"></div>
+      <div class="actions" id="quizActions"></div>
     </section>
   </div>
 
@@ -235,6 +226,25 @@
       </div>
       <div class="list" id="qList"></div>
     </section>
+  </div>
+</div>
+
+<!-- 交卷结果弹窗 -->
+<div class="modal" id="resultModal">
+  <div class="modal-card">
+    <h3 id="resultTitle">交卷完成</h3>
+    <div class="score-big" id="resultScore">0</div>
+    <div class="muted" id="resultScoreLabel">分</div>
+    <div class="result-grid">
+      <div class="result-item"><b id="resultCorrect">0</b><span>答对</span></div>
+      <div class="result-item"><b id="resultWrong">0</b><span>答错</span></div>
+      <div class="result-item"><b id="resultEmpty">0</b><span>未答</span></div>
+    </div>
+    <div class="muted" id="resultRemark"></div>
+    <div class="row" style="justify-content:center;margin-top:18px">
+      <button class="btn-primary" id="reviewBtn">查看解析</button>
+      <button class="btn-ghost" id="backHomeFromResult">返回主页</button>
+    </div>
   </div>
 </div>
 
@@ -252,16 +262,13 @@ const TYPES = [
   {key:"calc", label:"计算题"}
 ];
 let state = loadState();
-let session = {ids:[], index:0, selected:null, checked:false, typeFilter:new Set(TYPES.map(t=>t.key)), mode:"practice"};
-let exam = null;
-let examTimer = null;
-const EXAM_PAPERS = [
-  {name:"综合卷一：基础概念与物理层", chapters:["网络体系结构","物理层","数据链路层"], count:50, minutes:45},
-  {name:"综合卷二：网络层与路由", chapters:["网络体系结构","数据链路层","网络层"], count:50, minutes:45},
-  {name:"综合卷三：传输层与应用层", chapters:["网络体系结构","传输层","应用层"], count:50, minutes:45},
-  {name:"综合卷四：全章节冲刺", chapters:["网络体系结构","物理层","数据链路层","网络层","传输层","应用层"], count:50, minutes:45},
-  {name:"综合卷五：计算与填空专项", chapters:["物理层","数据链路层","网络层","传输层","应用层"], count:50, minutes:50, types:["calc","fill","single"]}
-];
+let session = {
+  ids:[], index:0, selected:null, checked:false,
+  typeFilter:new Set(TYPES.map(t=>t.key)),
+  mode:"practice",            // practice | exam
+  answers:{},                 // 考试模式：{qid: userAnswer}
+  submitted:false             // 考试模式：是否已交卷
+};
 
 function loadState(){
   try{
@@ -315,23 +322,23 @@ document.querySelectorAll(".nav button").forEach(b=>{
   b.addEventListener("click",()=>switchView(b.dataset.view));
 });
 
-/* ---------- 组卷：固定随机 100 题 ---------- */
-function startRandomPaper(){
-  stopExamTimer();
-  exam = null;
+/* ---------- 模式一：考试模式（100题一次性交卷，100分制） ---------- */
+function startExam100(){
+  session.mode = "exam";
   session.ids = shuffle(QUESTIONS.map(q=>q.id)).slice(0, 100);
   session.index = 0;
   session.checked = false;
   session.selected = null;
-  session.mode = "exam100";
-  document.getElementById("quizTitle").textContent = "随机模拟考试 · 100 题";
+  session.answers = {};
+  session.submitted = false;
+  document.getElementById("modeBadge").textContent = "考试模式";
+  document.getElementById("modeBadge").className = "mode-badge exam";
+  document.getElementById("quizTitle").textContent = "随机 100 题 · 全部做完后交卷";
   switchView("quiz");
   renderQuestion();
-  updateStats();
-  toast("已随机抽取 100 题，开始作答");
 }
 
-/* ---------- 练习模式 ---------- */
+/* ---------- 模式二：练习模式（做一题出一题答案） ---------- */
 function buildPool(){
   const chapter = document.getElementById("chapterSelect").value;
   const mode = document.getElementById("modeSelect").value;
@@ -344,106 +351,51 @@ function buildPool(){
   return pool.map(q=>q.id);
 }
 function startPractice(){
-  stopExamTimer();
-  exam = null;
+  session.mode = "practice";
   session.ids = buildPool();
   session.index = 0;
   session.checked = false;
   session.selected = null;
-  session.mode = "practice";
+  session.answers = {};
+  session.submitted = false;
   if(session.ids.length === 0){ toast("当前筛选条件下没有题目"); return; }
-  document.getElementById("quizTitle").textContent = "练习模式";
+  document.getElementById("modeBadge").textContent = "练习模式";
+  document.getElementById("modeBadge").className = "mode-badge practice";
+  document.getElementById("quizTitle").textContent = "做一题出一题答案";
   switchView("quiz");
   renderQuestion();
-  updateStats();
 }
 
-/* ---------- 综合卷 ---------- */
-function pickExamQuestions(paper){
-  const pool = QUESTIONS.filter(q => paper.chapters.includes(q.chapter) && (!paper.types || paper.types.includes(q.type)));
-  const byChapter = {};
-  paper.chapters.forEach(c => byChapter[c] = shuffle(pool.filter(q=>q.chapter===c)));
-  const picked = [];
-  const per = Math.floor(paper.count / paper.chapters.length);
-  paper.chapters.forEach(c => picked.push(...byChapter[c].slice(0, per)));
-  const rest = shuffle(pool.filter(q=>!picked.includes(q)));
-  while(picked.length < paper.count && rest.length) picked.push(rest.shift());
-  return shuffle(picked).map(q=>q.id);
-}
-function startExam(){
-  const idx = Number(document.getElementById("examSelect").value || 0);
-  const paper = EXAM_PAPERS[idx];
-  const minutes = Number(document.getElementById("examTime").value || paper.minutes);
-  const ids = pickExamQuestions(paper);
-  if(ids.length < 10){ toast("当前筛选题目不足"); return; }
-  stopExamTimer();
-  exam = {paper, ids, answers:{}, index:0, startedAt:Date.now(), duration:minutes*60, submitted:false};
-  session.ids = ids;
-  session.index = 0;
-  session.checked = false;
-  session.selected = null;
-  session.mode = "exam";
-  document.getElementById("quizTitle").textContent = paper.name;
-  document.getElementById("examStatus").textContent = `${paper.name}：共 ${ids.length} 题，${minutes ? minutes+" 分钟" : "不限时"}。`;
-  switchView("quiz");
-  renderQuestion();
-  if(minutes > 0) startExamTimer();
-}
-function startExamTimer(){
-  stopExamTimer();
-  examTimer = setInterval(()=>{
-    if(!exam || exam.submitted) return;
-    const remain = exam.duration - Math.floor((Date.now()-exam.startedAt)/1000);
-    const m = Math.max(0, Math.floor(remain/60));
-    const s = Math.max(0, remain%60);
-    document.getElementById("examStatus").textContent = `${exam.paper.name} · 剩余 ${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
-    if(remain <= 0){ submitExam(true); }
-  }, 1000);
-}
-function stopExamTimer(){ if(examTimer){ clearInterval(examTimer); examTimer=null; } }
-function submitExam(auto=false){
-  if(!exam || exam.submitted) return;
-  exam.submitted = true;
-  stopExamTimer();
-  const answered = Object.keys(exam.answers).length;
-  let correct = 0;
-  exam.ids.forEach(id=>{
-    const q = QUESTIONS.find(x=>x.id===id);
-    const ans = exam.answers[id];
-    if(ans !== undefined && isCorrect(q, ans)) correct++;
-  });
-  const score = Math.round(correct/exam.ids.length*100);
-  document.getElementById("examStatus").innerHTML = `<b>交卷完成：${score} 分</b>（${correct}/${exam.ids.length} 正确，已答 ${answered} 题）。可点击"上一题/下一题"查看解析。`;
-  session.index = 0;
-  renderQuestion();
-  toast(auto ? "时间到，已自动交卷" : "试卷已提交");
-}
-
-/* ---------- 渲染 ---------- */
+/* ---------- 渲染题目 ---------- */
 function currentQuestion(){
   const id = session.ids[session.index];
   return QUESTIONS.find(q=>q.id===id);
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
 function renderQuestion(){
   const q = currentQuestion();
   if(!q){
     document.getElementById("qChapter").textContent = "完成";
     document.getElementById("qType").textContent = "无题目";
-    document.getElementById("qText").textContent = "当前没有题目。请返回主页重新组卷。";
+    document.getElementById("qText").textContent = session.mode==="exam" ? "已到最后一题，请点击交卷。" : "当前没有题目，请返回主页调整筛选。";
     document.getElementById("answerArea").innerHTML = "";
     document.getElementById("explainBox").className = "answer-box";
-    document.getElementById("progressBar").style.width = "0%";
-    document.getElementById("progressText").textContent = "0 / 0";
+    document.getElementById("progressBar").style.width = "100%";
+    document.getElementById("progressText").textContent = `${session.ids.length} / ${session.ids.length} 题`;
+    renderActions();
     return;
   }
-  const saved = exam ? exam.answers[q.id] : state.answers[q.id];
-  session.checked = exam ? exam.submitted || saved !== undefined : !!saved;
+
+  const saved = session.mode === "exam" ? session.answers[q.id] : state.answers[q.id];
+  session.checked = session.mode === "exam" ? session.submitted : !!saved;
   session.selected = saved !== undefined ? saved : null;
+
   document.getElementById("qChapter").textContent = q.chapter;
   document.getElementById("qType").textContent = TYPES.find(t=>t.key===q.type).label;
   document.getElementById("qText").textContent = `${q.id}. ${q.q}`;
   document.getElementById("favBtn").textContent = state.favorites[q.id] ? "★ 已收藏" : "☆ 收藏";
+
   const area = document.getElementById("answerArea");
   if(q.type === "single"){
     area.innerHTML = `<div class="options">${q.options.map((op,i)=>`
@@ -451,9 +403,15 @@ function renderQuestion(){
     area.querySelectorAll(".option").forEach(el=>el.addEventListener("click",()=>{
       if(session.checked) return;
       session.selected = Number(el.dataset.i);
+      if(session.mode === "exam"){ session.answers[q.id] = session.selected; renderSheet(); }
       area.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));
       el.classList.add("selected");
     }));
+    // 恢复选中样式
+    if(session.selected !== null && session.selected !== undefined){
+      const el = area.querySelector(`.option[data-i="${session.selected}"]`);
+      if(el) el.classList.add("selected");
+    }
   }else if(q.type === "judge"){
     area.innerHTML = `<div class="options">
       <div class="option" data-v="true"><span class="key">✓</span><span>正确</span></div>
@@ -462,27 +420,72 @@ function renderQuestion(){
     area.querySelectorAll(".option").forEach(el=>el.addEventListener("click",()=>{
       if(session.checked) return;
       session.selected = el.dataset.v === "true";
+      if(session.mode === "exam"){ session.answers[q.id] = session.selected; renderSheet(); }
       area.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));
       el.classList.add("selected");
     }));
+    if(session.selected !== null && session.selected !== undefined){
+      const el = area.querySelector(`.option[data-v="${session.selected}"]`);
+      if(el) el.classList.add("selected");
+    }
   }else if(q.type === "fill"){
     const placeholder = Array.isArray(q.answer) ? `多个空用英文分号分隔，例如：${q.answer.map(()=>"答案").join("；")}` : "输入答案";
-    area.innerHTML = `<input class="calc-input" id="fillInput" placeholder="${placeholder}" value="${saved ? escapeHtml(saved.userAnswer) : ""}" />`;
-    document.getElementById("fillInput").addEventListener("keydown",e=>{if(e.key==="Enter") checkAnswer();});
+    const val = saved !== undefined ? saved : "";
+    area.innerHTML = `<input class="calc-input" id="fillInput" placeholder="${placeholder}" value="${escapeHtml(val)}" />`;
+    const inp = document.getElementById("fillInput");
+    inp.addEventListener("input",()=>{
+      if(session.mode === "exam"){ session.answers[q.id] = inp.value.trim(); renderSheet(); }
+    });
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter"){ if(session.mode==="exam") nextQuestion(); else checkAnswer(); }});
   }else{
-    area.innerHTML = `<input class="calc-input" id="calcInput" placeholder="输入计算结果，例如：7200 bit/s" value="${saved ? escapeHtml(saved.userAnswer) : ""}" />`;
-    document.getElementById("calcInput").addEventListener("keydown",e=>{if(e.key==="Enter") checkAnswer();});
+    const val = saved !== undefined ? saved : "";
+    area.innerHTML = `<input class="calc-input" id="calcInput" placeholder="输入计算结果，例如：7200 bit/s" value="${escapeHtml(val)}" />`;
+    const inp = document.getElementById("calcInput");
+    inp.addEventListener("input",()=>{
+      if(session.mode === "exam"){ session.answers[q.id] = inp.value.trim(); renderSheet(); }
+    });
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter"){ if(session.mode==="exam") nextQuestion(); else checkAnswer(); }});
   }
+
+  // 已交卷或已作答（练习），显示结果
   if(session.checked){
-    if(exam){
-      const correct = isCorrect(q, saved);
-      showResult(q, correct, saved, true);
-    }else{
-      showResult(q, saved.correct, saved.userAnswer, true);
-    }
+    const correct = session.mode === "exam" ? isCorrect(q, saved) : saved.correct;
+    showResult(q, correct, saved, true);
+  }else{
+    document.getElementById("explainBox").className = "answer-box";
   }
+
   updateProgress();
+  renderActions();
 }
+
+function renderActions(){
+  const wrap = document.getElementById("quizActions");
+  if(session.mode === "exam"){
+    // 考试模式：上一题 / 下一题 / 交卷
+    wrap.innerHTML = `
+      <button class="btn-ghost" id="prevBtn2">上一题</button>
+      <div class="row">
+        <button class="btn-primary" id="submitExamBtn">交卷</button>
+        <button class="btn-ghost" id="nextBtn2">下一题</button>
+      </div>`;
+    document.getElementById("prevBtn2").addEventListener("click", prevQuestion);
+    document.getElementById("nextBtn2").addEventListener("click", nextQuestion);
+    document.getElementById("submitExamBtn").addEventListener("click", submitExam);
+  }else{
+    // 练习模式：上一题 / 提交答案 / 下一题
+    wrap.innerHTML = `
+      <button class="btn-ghost" id="prevBtn2">上一题</button>
+      <div class="row">
+        <button class="btn-ghost" id="checkBtn2">提交答案</button>
+        <button class="btn-primary" id="nextBtn2">下一题</button>
+      </div>`;
+    document.getElementById("prevBtn2").addEventListener("click", prevQuestion);
+    document.getElementById("checkBtn2").addEventListener("click", checkAnswer);
+    document.getElementById("nextBtn2").addEventListener("click", nextQuestion);
+  }
+}
+
 function checkAnswer(){
   const q = currentQuestion(); if(!q) return;
   if(q.type === "calc" || q.type === "fill"){
@@ -493,22 +496,17 @@ function checkAnswer(){
     toast("请先作答"); return;
   }
   const correct = isCorrect(q, session.selected);
-  if(exam && !exam.submitted){
-    exam.answers[q.id] = session.selected;
-    session.checked = false;
-    showResult(q, correct, session.selected, false, true);
-  }else{
-    state.answers[q.id] = {userAnswer:session.selected, correct, time:Date.now()};
-    saveState();
-    session.checked = true;
-    showResult(q, correct, session.selected, false);
-  }
-  updateStats(); updateProgress();
+  state.answers[q.id] = {userAnswer:session.selected, correct, time:Date.now()};
+  saveState();
+  session.checked = true;
+  showResult(q, correct, session.selected, false);
+  updateStats();
 }
-function showResult(q, correct, userAnswer, restore, temporary=false){
+
+function showResult(q, correct, userAnswer, restore){
   const box = document.getElementById("explainBox");
   box.className = `answer-box show ${correct ? "ok" : "bad"}`;
-  document.getElementById("explainTitle").textContent = temporary ? (correct ? "本题作答正确，交卷后计入成绩" : "本题作答错误，交卷后计入成绩") : (correct ? "回答正确" : "回答错误");
+  document.getElementById("explainTitle").textContent = correct ? "回答正确" : "回答错误";
   let correctText = "";
   if(q.type==="single") correctText = `${String.fromCharCode(65+q.answer)}. ${q.options[q.answer]}`;
   else if(q.type==="judge") correctText = q.answer ? "正确" : "错误";
@@ -535,19 +533,84 @@ function showResult(q, correct, userAnswer, restore, temporary=false){
     input.style.borderColor = correct ? "#16a34a" : "#dc2626";
   }
 }
+
 function nextQuestion(){
-  if(session.index < session.ids.length-1){session.index++; renderQuestion();}
-  else{toast("本组题目已完成"); session.index=session.ids.length; renderQuestion();}
+  if(session.index < session.ids.length-1){ session.index++; renderQuestion(); }
+  else{ toast("已是最后一题"); }
 }
 function prevQuestion(){
-  if(session.index>0){session.index--; renderQuestion();}
+  if(session.index>0){ session.index--; renderQuestion(); }
 }
+
+/* ---------- 交卷 ---------- */
+function submitExam(){
+  if(session.submitted){ return; }
+  const total = session.ids.length;
+  let correct = 0, empty = 0;
+  session.ids.forEach(id=>{
+    const q = QUESTIONS.find(x=>x.id===id);
+    const ans = session.answers[id];
+    if(ans === undefined || ans === null || ans === ""){ empty++; }
+    else if(isCorrect(q, ans)){ correct++; }
+  });
+  const wrong = total - correct - empty;
+  const score = Math.round(correct / total * 100);
+  session.submitted = true;
+
+  // 填充弹窗
+  document.getElementById("resultScore").textContent = score;
+  document.getElementById("resultCorrect").textContent = correct;
+  document.getElementById("resultWrong").textContent = wrong;
+  document.getElementById("resultEmpty").textContent = empty;
+  let remark = "";
+  if(score >= 90) remark = "优秀！掌握得很好 🎉";
+  else if(score >= 80) remark = "不错，继续保持 👍";
+  else if(score >= 70) remark = "基本掌握，还需巩固";
+  else if(score >= 60) remark = "刚好及格，建议多复习错题";
+  else remark = "需要加强复习，把错题多练几遍 💪";
+  document.getElementById("resultRemark").textContent = remark;
+  document.getElementById("resultModal").classList.add("show");
+
+  // 重新渲染当前题（显示解析）
+  renderQuestion();
+}
+
+function reviewPaper(){
+  document.getElementById("resultModal").classList.remove("show");
+  session.index = 0;
+  renderQuestion();
+}
+
+/* ---------- 答题卡 ---------- */
+function renderSheet(){
+  const wrap = document.getElementById("answerSheetWrap");
+  const sheet = document.getElementById("answerSheet");
+  if(session.mode !== "exam" || session.submitted){
+    wrap.style.display = "none";
+    return;
+  }
+  wrap.style.display = "block";
+  sheet.innerHTML = session.ids.map((id, idx)=>{
+    const answered = session.answers[id] !== undefined && session.answers[id] !== "";
+    const cls = answered ? "active" : "";
+    return `<span class="chip ${cls}" data-idx="${idx}">${idx+1}</span>`;
+  }).join("");
+  sheet.querySelectorAll(".chip").forEach(el=>{
+    el.addEventListener("click",()=>{
+      session.index = Number(el.dataset.idx);
+      renderQuestion();
+      window.scrollTo(0,0);
+    });
+  });
+}
+
 function updateProgress(){
   const total = session.ids.length;
   const done = Math.min(session.index+1,total);
   document.getElementById("progressBar").style.width = total ? `${done/total*100}%` : "0%";
   document.getElementById("progressText").textContent = total ? `第 ${session.index+1} / ${total} 题` : "暂无题目";
 }
+
 function updateStats(){
   const answered = Object.values(state.answers);
   const correct = answered.filter(a=>a.correct).length;
@@ -556,10 +619,7 @@ function updateStats(){
   document.getElementById("statAcc").textContent = answered.length ? Math.round(correct/answered.length*100)+"%" : "0%";
   document.getElementById("statWrong").textContent = answered.filter(a=>!a.correct).length;
 }
-function renderExamSelect(){
-  const sel = document.getElementById("examSelect");
-  sel.innerHTML = EXAM_PAPERS.map((p,i)=>`<option value="${i}">${p.name}（${p.count}题）</option>`).join("");
-}
+
 function renderFilters(){
   const chapterSelect = document.getElementById("chapterSelect");
   chapterSelect.innerHTML = `<option value="全部">全部章节</option>` + CHAPTERS.map(c=>`<option>${c}</option>`).join("");
@@ -586,24 +646,31 @@ function renderList(){
   }).join("");
   list.querySelectorAll(".qrow").forEach(row=>row.addEventListener("click",()=>{
     const id = Number(row.dataset.id);
+    session.mode = "practice";
     session.ids = [id];
     session.index = 0;
-    session.mode = "practice";
-    document.getElementById("quizTitle").textContent = "练习模式 · 单题";
+    session.answers = {};
+    session.submitted = false;
+    document.getElementById("modeBadge").textContent = "练习模式";
+    document.getElementById("modeBadge").className = "mode-badge practice";
+    document.getElementById("quizTitle").textContent = "单题练习";
     switchView("quiz");
     renderQuestion();
   }));
 }
 
 /* ---------- 事件绑定 ---------- */
-document.getElementById("startBtn").addEventListener("click", startRandomPaper);
-document.getElementById("practiceBtn").addEventListener("click", startPractice);
-document.getElementById("startExamBtn").addEventListener("click", startExam);
-document.getElementById("checkBtn").addEventListener("click", checkAnswer);
-document.getElementById("nextBtn").addEventListener("click", nextQuestion);
-document.getElementById("prevBtn").addEventListener("click", prevQuestion);
-document.getElementById("skipBtn").addEventListener("click", nextQuestion);
+document.getElementById("startExam100Btn").addEventListener("click", startExam100);
+document.getElementById("examModeCard").addEventListener("click", startExam100);
+document.getElementById("startPracticeBtn").addEventListener("click", startPractice);
+document.getElementById("practiceModeCard").addEventListener("click", startPractice);
 document.getElementById("backHomeBtn").addEventListener("click", ()=>switchView("home"));
+document.getElementById("skipBtn").addEventListener("click", nextQuestion);
+document.getElementById("reviewBtn").addEventListener("click", reviewPaper);
+document.getElementById("backHomeFromResult").addEventListener("click", ()=>{
+  document.getElementById("resultModal").classList.remove("show");
+  switchView("home");
+});
 document.getElementById("favBtn").addEventListener("click", ()=>{
   const q = currentQuestion(); if(!q) return;
   state.favorites[q.id] = !state.favorites[q.id];
@@ -621,7 +688,6 @@ document.getElementById("favBtn").addEventListener("click", ()=>{
 }));
 
 renderFilters();
-renderExamSelect();
 updateStats();
 </script>
 </body>
